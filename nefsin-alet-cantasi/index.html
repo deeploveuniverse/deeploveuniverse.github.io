@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nefsin Alet Çantası · Kalem 68:9–16 · deeplove</title>
+<meta name="description" content="Kalem Suresi 9–16. ayetlerdeki dokuz sıfat üzerine Zâhir, Bâtın ve Hâl katmanlarında bir tefekkür.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --paper: #fbf8f1;
+    --ink: #2a2520;
+    --soft: #6b6157;
+    --line: #ddd2c0;
+    --gold: #9a7b3f;
+    --deep: #5a3e2b;
+    --veil: rgba(154,123,63,0.08);
+  }
+  body.gece {
+    --bg: #12100e;
+    --paper: #1a1714;
+    --ink: #e9e1d3;
+    --soft: #a99e8e;
+    --line: #3a332b;
+    --gold: #c9a865;
+    --deep: #e0c9a0;
+    --veil: rgba(201,168,101,0.07);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 21px;
+    line-height: 1.7;
+    transition: background .5s, color .5s;
+    -webkit-font-smoothing: antialiased;
+  }
+  .toggle {
+    position: fixed; top: 18px; right: 18px; z-index: 10;
+    background: var(--paper); color: var(--soft);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 16px; cursor: pointer;
+    font-family: Inter, sans-serif; font-size: 13px; letter-spacing: .04em;
+  }
+  .toggle:hover { color: var(--gold); border-color: var(--gold); }
+  main { max-width: 680px; margin: 0 auto; padding: 96px 24px 120px; }
+  .etiket {
+    font-family: Inter, sans-serif; font-size: 12px; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--gold); text-align: center;
+  }
+  h1 {
+    font-weight: 500; font-size: 3em; line-height: 1.1;
+    text-align: center; margin: 18px 0 10px; color: var(--deep);
+  }
+  .alt {
+    text-align: center; font-style: italic; color: var(--soft);
+    margin: 0 0 56px; font-size: 1.05em;
+  }
+  .hu { text-align: center; color: var(--gold); letter-spacing: .4em; margin: 56px 0; }
+  p { margin: 0 0 1.1em; }
+  em { color: var(--deep); }
+  .ayet {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 4px; padding: 36px 30px; margin: 40px 0;
+  }
+  .arabi {
+    font-family: Amiri, serif; direction: rtl; text-align: center;
+    font-size: 1.45em; line-height: 2.3; color: var(--deep); margin-bottom: 26px;
+  }
+  .meal { font-size: .95em; color: var(--ink); }
+  .meal sup { color: var(--gold); font-family: Inter, sans-serif; font-size: .6em; margin-right: 3px; }
+  .not { font-family: Inter, sans-serif; font-size: 12px; color: var(--soft); margin-top: 18px; text-align: right; }
+  h2 {
+    font-weight: 500; font-size: 1.7em; color: var(--deep);
+    text-align: center; margin: 72px 0 28px;
+  }
+  .alet { border-top: 1px solid var(--line); padding: 44px 0 8px; }
+  .alet-bas { display: flex; align-items: baseline; gap: 16px; margin-bottom: 4px; }
+  .sayi { font-family: Inter, sans-serif; font-size: 13px; color: var(--gold); letter-spacing: .1em; }
+  .alet h3 { margin: 0; font-weight: 600; font-size: 1.45em; color: var(--deep); }
+  .alet h3 .ar { font-family: Amiri, serif; font-weight: 400; color: var(--gold); margin-left: 10px; font-size: .9em; }
+  .uzuv { font-style: italic; color: var(--soft); margin-bottom: 22px; }
+  .katman { margin: 0 0 20px; padding-left: 20px; border-left: 2px solid var(--line); }
+  .katman b {
+    display: block; font-family: Inter, sans-serif; font-weight: 500;
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .katman.hal { border-left-color: var(--gold); background: var(--veil); padding: 14px 18px; border-radius: 0 4px 4px 0; }
+  .karsilik { font-family: Inter, sans-serif; font-size: 13px; color: var(--soft); margin-top: 8px; }
+  .karsilik span { color: var(--gold); }
+  .harita {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); margin: 36px 0;
+  }
+  .harita a {
+    background: var(--paper); padding: 16px 8px; text-align: center;
+    text-decoration: none; color: var(--ink); font-size: .9em; line-height: 1.3;
+  }
+  .harita a small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+  .harita a:hover { background: var(--veil); }
+  blockquote {
+    margin: 36px 0; padding: 0; text-align: center;
+    font-style: italic; font-size: 1.2em; color: var(--deep);
+  }
+  .son { font-family: Inter, sans-serif; font-size: 13px; color: var(--soft); text-align: center; margin-top: 72px; line-height: 1.6; }
+  .son a { color: var(--gold); text-decoration: none; }
+  @media (max-width: 560px) {
+    body { font-size: 19px; }
+    h1 { font-size: 2.3em; }
+    main { padding-top: 80px; }
+    .ayet { padding: 26px 18px; }
+    .arabi { font-size: 1.3em; }
+  }
+</style>
+</head>
+<body>
+<button class="toggle" id="toggle" aria-label="Gece ve gündüz modu">☾ Gece</button>
+
+<main>
+  <div class="etiket">Tefekkür · Kalem 68:9–16</div>
+  <h1>Nefsin Alet Çantası</h1>
+  <p class="alt">Dokuz sıfat, dokuz uzuv, bir çanta</p>
+
+  <p>Kalem Suresi'nin dördüncü ayetinde Hak, Habîb'ine şöyle seslenir: <em>"Ve inneke le-alâ hulukın azîm"</em>, "Sen elbette yüce bir ahlâk üzeresin." Bundan yalnızca beş ayet sonra bir başka portre çizilir. Dokuz sıfattan örülmüş bu portre, o yüce ahlâkın ters yüzü gibidir.</p>
+
+  <p>Müfessirler bu ayetlerin Mekke'nin ileri gelenlerinden biri, çoğunlukla Velîd b. Muğîre hakkında indiğini söyler. Ama ayet bir kez indikten sonra yalnızca bir adamı anlatmakla kalmaz. Her okuyana döner ve sorar: Bu sıfatlardan hangisi bugün sende uyanık?</p>
+
+  <p>Bu yazıda o dokuz sıfatı nefsin alet çantasından çıkan dokuz alet olarak okumaya çalıştık. Dikkat edilirse her alet bir uzva yerleşir: dil, öz, göz, ayak, el, sınır, yük, beden ve kök. Nefs varlığın tamamını kullanır.</p>
+
+  <div class="ayet">
+    <div class="arabi">
+      وَدُّوا لَوْ تُدْهِنُ فَيُدْهِنُونَ ۝ وَلَا تُطِعْ كُلَّ حَلَّافٍ مَهِينٍ ۝ هَمَّازٍ مَشَّاءٍ بِنَمِيمٍ ۝ مَنَّاعٍ لِلْخَيْرِ مُعْتَدٍ أَثِيمٍ ۝ عُتُلٍّ بَعْدَ ذَٰلِكَ زَنِيمٍ ۝ أَنْ كَانَ ذَا مَالٍ وَبَنِينَ ۝ إِذَا تُتْلَىٰ عَلَيْهِ آيَاتُنَا قَالَ أَسَاطِيرُ الْأَوَّلِينَ ۝ سَنَسِمُهُ عَلَى الْخُرْطُومِ
+    </div>
+    <div class="meal">
+      <sup>9</sup>Senin yumuşayıp taviz vermeni isterler ki onlar da yumuşasınlar.
+      <sup>10</sup>Çok yemin eden, aşağılık hiç kimseye boyun eğme;
+      <sup>11</sup>kusur arayıp iğneleyene, laf taşıyıp duran kişiye,
+      <sup>12</sup>hayrı engelleyene, haddi aşan günahkâra,
+      <sup>13</sup>kaba ve katı olana, üstelik soyu belirsiz olana.
+      <sup>14</sup>Mal ve oğullar sahibi oldu diye
+      <sup>15</sup>ayetlerimiz ona okunduğunda "eskilerin masalları" der.
+      <sup>16</sup>Yakında onu burnunun üstünden damgalayacağız.
+    </div>
+    <div class="not">Sade aktarım</div>
+  </div>
+
+  <h2>Çantayı açmadan önce: Yağlamak</h2>
+
+  <p>Dokuz alet sayılmadan önce dokuzuncu ayet bir teklifi haber verir. <em>Tüdhinu</em> fiili, yağ anlamındaki <em>dühn</em> kökünden gelir. <em>İdhân</em>, bir şeyi yağlayıp kaygan hâle getirmektir: hakikati pürüzsüzleştirip pazarlığa açmak. Mekke'nin teklifi buydu: "Sen bizim ilahlarımıza biraz yumuşa, biz de sana yumuşayalım."</p>
+
+  <p>Sâlikin en ince imtihanı da budur. Nefs çoğu zaman açıkça isyan etmez, sadece yağlamak ister: "Biraz sen ver, biraz ben vereyim." Tevhidde ise pazarlık yoktur. Merhamet ile yağlamak aynı şey değildir. Merhamet hakikati yumuşak taşır, yağlamak hakikati eritir.</p>
+
+  <p>Ayetin ardından gelen <em>"lâ tuti'"</em> (boyun eğme) emri, bu dokuz aleti taşıyan kim olursa olsun ona itaat etmemeyi söyler. İçeriden okuyunca da şunu söyler: O aletleri taşıyan sesin, yani kendi nefsinin buyruğuna girme.</p>
+
+  <nav class="harita" aria-label="Dokuz alet">
+    <a href="#a1">Hallâf<small>Dil</small></a>
+    <a href="#a2">Mehîn<small>Öz</small></a>
+    <a href="#a3">Hemmâz<small>Göz</small></a>
+    <a href="#a4">Meşşâ'<small>Ayak</small></a>
+    <a href="#a5">Mennâ'<small>El</small></a>
+    <a href="#a6">Mu'tedî<small>Sınır</small></a>
+    <a href="#a7">Esîm<small>Yük</small></a>
+    <a href="#a8">Utull<small>Beden</small></a>
+    <a href="#a9">Zenîm<small>Kök</small></a>
+  </nav>
+
+  <h2>Dokuz Alet</h2>
+
+  <section class="alet" id="a1">
+    <div class="alet-bas"><span class="sayi">I</span><h3>Hallâf<span class="ar">حَلَّاف</span></h3></div>
+    <div class="uzuv">Dilin aleti</div>
+    <div class="katman"><b>Zâhir</b>Mübalağa kalıbıyla "çok yemin eden" demektir. Sözünü sürekli yeminle süsleyen, Allah'ın adını gündelik pazarlığın teminatı yapan kimsedir.</div>
+    <div class="katman"><b>Bâtın</b>Kendi sözünün ağırlığına güvenmeyen nefs, Hakk'ın adını kendi doğrusuna senet yapar. Yeminin çokluğu, sözün içindeki boşluğun işaretidir. Sâdık olanın sözü yemine muhtaç değildir, çünkü sözüyle hâli birdir.</div>
+    <div class="katman hal"><b>Hâl</b>Bir sözü yeminle desteklemek istediğin an durup "neyi örtmeye çalışıyorum?" diye sormak. Sözünü azaltıp ağırlaştırmak.<div class="karsilik">Karşılığı: <span>Sıdk</span></div></div>
+  </section>
+
+  <section class="alet" id="a2">
+    <div class="alet-bas"><span class="sayi">II</span><h3>Mehîn<span class="ar">مَهِين</span></h3></div>
+    <div class="uzuv">Özün aleti</div>
+    <div class="katman"><b>Zâhir</b>Değersiz, hor, aşağılık kimse. Görüşünde ve sözünde ağırlığı olmayan, kendini ucuza satan.</div>
+    <div class="katman"><b>Bâtın</b>Kıymetini Hakk'tan değil insanların bakışından alan öz, her kalıba girebilir. Onu şekillendiren, o an kimin karşısında durduğudur. Hallâf ile mehînin yan yana gelmesi tesadüf değildir: Özü hafifleyen, dilini yeminle ağırlaştırmaya çalışır.</div>
+    <div class="katman hal"><b>Hâl</b>Beğenilmek için şekil değiştirdiğin anı yakalamak. Kıymetin "ve lekad kerremnâ"da yazılı, onu insanların gözünde aramamak.<div class="karsilik">Karşılığı: <span>Kerem</span></div></div>
+  </section>
+
+  <section class="alet" id="a3">
+    <div class="alet-bas"><span class="sayi">III</span><h3>Hemmâz<span class="ar">هَمَّاز</span></h3></div>
+    <div class="uzuv">Gözün aleti</div>
+    <div class="katman"><b>Zâhir</b><em>Hemz</em> dürtmek, iğnelemek demektir. Hemmâz, kaş göz işaretiyle alay eden, insanların ayıbını arayıp onları dürten kimsedir.</div>
+    <div class="katman"><b>Bâtın</b>Başkasının ayıbını arayan göz aslında kendi ayıbından kaçar. Göz dışarıda meşgul oldukça içerideki ayna tozlanır. Hakk'ın Settâr ismi örter, nefsin hemmâzlığı açar.</div>
+    <div class="katman hal"><b>Hâl</b>Birinin kusuru gözüne çarptığında aynı kusuru önce kendinde aramak. Gördüğün ayıbı dile getirmek yerine onun için bir dua bırakmak.<div class="karsilik">Karşılığı: <span>Setr</span></div></div>
+  </section>
+
+  <section class="alet" id="a4">
+    <div class="alet-bas"><span class="sayi">IV</span><h3>Meşşâ' bi-nemîm<span class="ar">مَشَّاءٍ بِنَمِيم</span></h3></div>
+    <div class="uzuv">Ayağın aleti</div>
+    <div class="katman"><b>Zâhir</b>Laf taşımak için yürüyüp duran kimse. <em>Nemîm</em>, insanların arasını bozmak için söz taşımaktır.</div>
+    <div class="katman"><b>Bâtın</b>Ayak, gönüller arasında köprü olmak için verilmiştir. Laf taşıyan ayak ise köprüyü kılıca çevirir. Hemmâz oturduğu yerden iğneler, meşşâ' ise kalkıp yürür. Göz gördüğünü ayağa devreder, nefsin aletleri birbirine el verir.</div>
+    <div class="katman hal"><b>Hâl</b>Bir meclisten, bir sohbetten, bir mesaj grubundan bir sözü alıp başka bir yere götürmeden önce o adımı fark etmek. Taşıyacaksan barışı taşımak.<div class="karsilik">Karşılığı: <span>Islâh</span></div></div>
+  </section>
+
+  <section class="alet" id="a5">
+    <div class="alet-bas"><span class="sayi">V</span><h3>Mennâ' li'l-hayr<span class="ar">مَنَّاعٍ لِلْخَيْر</span></h3></div>
+    <div class="uzuv">Elin aleti</div>
+    <div class="katman"><b>Zâhir</b>Hayrı çokça engelleyen. Hem kendisi vermez hem de başkasının vermesine mâni olur. Rivayetlere göre Velîd, yeğenlerine "Muhammed'in dinine giren, benden hiçbir hayır görmez" derdi.</div>
+    <div class="katman"><b>Bâtın</b>El, hayrın içinden aktığı bir borudur, kendini depo sanınca tıkanır. Mülk onun değildir, yalnızca içinden geçer. Hayrı tutan el, aslında Hakk'ın akışını kendinde durdurmaya çalışır.</div>
+    <div class="katman hal"><b>Hâl</b>İçinden gelen bir iyiliği "sonra" diye ertelediğinde o "sonra"yı söyleyenin kim olduğunu görmek. Gönle düşen hayrı bekletmeden yürütmek.<div class="karsilik">Karşılığı: <span>Cûd</span></div></div>
+  </section>
+
+  <section class="alet" id="a6">
+    <div class="alet-bas"><span class="sayi">VI</span><h3>Mu'tedî<span class="ar">مُعْتَدٍ</span></h3></div>
+    <div class="uzuv">Sınırın aleti</div>
+    <div class="katman"><b>Zâhir</b>Haddi aşan, başkasının hakkına saldıran, ölçüyü tanımayan kimse.</div>
+    <div class="katman"><b>Bâtın</b>Her şeyin bir haddi vardır, kulluğun da. Nefs kulluk sınırını unuttukça rubûbiyete uzanır. Her taşkınlık, küçük ve gizli bir "ben"lik iddiasıdır.</div>
+    <div class="katman hal"><b>Hâl</b>Hakkın olanı alırken bile ölçüyü gözetmek. Haklı olduğun bir anda sesinin tonunu, sözünün sınırını korumak.<div class="karsilik">Karşılığı: <span>Edep</span></div></div>
+  </section>
+
+  <section class="alet" id="a7">
+    <div class="alet-bas"><span class="sayi">VII</span><h3>Esîm<span class="ar">أَثِيم</span></h3></div>
+    <div class="uzuv">Yükün aleti</div>
+    <div class="katman"><b>Zâhir</b>Günaha dalmış, günahı adeta mesleği hâline getirmiş kimse. <em>İsm</em>, kişiyi hayırdan geri bırakan yük demektir.</div>
+    <div class="katman"><b>Bâtın</b>İnsan düşer, Âdem de düştü. Esîmi esîm yapan, düşmesi değil, düştüğü yerde oturup kalmasıdır. Yük omuzda taşındıkça kalbe çöker, kalp paslanır.</div>
+    <div class="katman hal"><b>Hâl</b>Düşmekten değil düşüşte oturup kalmaktan sakınmak. Her sürçmenin ardından küçük bir "estağfirullah" ile yüzü yeniden Hakk'a çevirmek.<div class="karsilik">Karşılığı: <span>Tevbe</span></div></div>
+  </section>
+
+  <section class="alet" id="a8">
+    <div class="alet-bas"><span class="sayi">VIII</span><h3>Utull<span class="ar">عُتُلّ</span></h3></div>
+    <div class="uzuv">Bedenin aleti</div>
+    <div class="katman"><b>Zâhir</b>Kaba, katı, obur, sert huylu kimse. Kelime, bir şeyi zorla ve kabaca sürüklemek anlamını da taşır.</div>
+    <div class="katman"><b>Bâtın</b>Tabiatın yoğunluğuna gömülmüş, letâfetini yitirmiş varlıktır utull. Kalp taşlaştıkça beden de katılaşır: sofrada, sözde, dokunuşta incelik kaybolur. Hem sert hem obur olması da tesadüf değildir, çünkü dünyayı yutan, insana sert davranır.</div>
+    <div class="katman hal"><b>Hâl</b>Sofrada, sözde ve dokunuşta bir yumuşaklık aramak. Sertleştiğini fark ettiğin an bir nefes alıp latîf olana dönmek.<div class="karsilik">Karşılığı: <span>Rıfk</span></div></div>
+  </section>
+
+  <section class="alet" id="a9">
+    <div class="alet-bas"><span class="sayi">IX</span><h3>Zenîm<span class="ar">زَنِيم</span></h3></div>
+    <div class="uzuv">Kökün aleti</div>
+    <div class="katman"><b>Zâhir</b>Kelime, keçinin boynundan sarkan et parçası <em>zeneme</em>den gelir. Bir soya sonradan iliştirilmiş, oraya ait olmayan, aslı belirsiz kimseyi anlatır. Ayetin <em>"ba'de zâlike"</em> (üstelik) diye bu sıfatı en sona bırakması, hepsinin üstüne konan bir mühür gibidir.</div>
+    <div class="katman"><b>Bâtın</b>Bütün aletlerin altındaki sır buradadır. Vücûd Hakk'ındır, nefs ise kendine ait olmayan bir varlığı sahiplenir. Ona iliştirilmiş "ben", boyundan sarkan o et parçası gibi asılı durur, sahici değildir. Asıl nisbetini, yani Hakk'a ait oluşunu unutan kimse iğreti bir kimliğe yapışır. Diğer sekiz alet, bu iğreti "ben"i ayakta tutmak için çalışır.</div>
+    <div class="katman hal"><b>Hâl</b>"Ben" ve "benim" dediğin her şeyin emanet olduğunu hatırlamak. Kimliğini bir soydan, bir unvandan, bir mülkten değil, Hakk'a olan nisbetinden almak.<div class="karsilik">Karşılığı: <span>Nisbet</span></div></div>
+  </section>
+
+  <h2>Çanta, Kilit ve Damga</h2>
+
+  <p><b>Çanta:</b> Ayet 14 sebebi söyler: <em>"en kâne zâ mâlin ve benîn"</em>, mal ve oğullar sahibi oldu diye. Nefs bu dokuz aleti "sahip oldukları"nın içinde taşır. Mal ve evlat güç verdikçe çanta ağırlaşır, insan da ağırlaştıkça kendini büyük sanır.</p>
+
+  <p><b>Kilit:</b> Ayet 15 çantanın neden hiç açılmadığını gösterir: <em>"esâtîru'l-evvelîn"</em>, eskilerin masalları. Kelâm, geçmişe ait bir hikâye gibi dinlendikçe kimseye dokunmaz. Ayeti "onlar hakkında" okuyup "bana" okumamak, en zarif inkârdır. Bu yazıyı okurken de aynı kilit hazır bekler: "Velîd böyleymiş" deyip geçmek.</p>
+
+  <p><b>Damga:</b> Ayet 16 sonu bildirir: <em>"seresimuhû ale'l-hurtûm"</em>. <em>Hurtûm</em> asıl olarak hayvan burnu ve hortum demektir. Araplarda burun izzetin ve kibrin yeri sayılırdı; "burnu havada" sözü bizde de aynı yere işaret eder. Kibir orada saklanır, ilahi teşhir de oraya düşer. Çanta ne kadar gizlense de kibir yüzde görünür.</p>
+
+  <div class="hu">· · ·</div>
+
+  <h2>Aletler Mürşidin Elinde</h2>
+
+  <p>Belki de bu çantayı atmak gerekmiyor. Çünkü aletlerin kendisi kötü değildir. Göz, dil, el ve ayak Hakk'ın emanetidir. Onları alet çantasına dönüştüren, tutan elin nefs olmasıdır.</p>
+
+  <p>Aynı aletler başka bir elde dönüşür. Ayıp arayan göz güzeli görmeye başlar, laf taşıyan ayak hizmete yürür, tutan el vermeyi öğrenir. Yemine sarılan dil zikre döner, katı beden secdede yumuşar. İğreti "ben" de asıl nisbetini hatırlayıp "Hu" der.</p>
+
+  <blockquote>Çanta aynı kalır.<br>Onu taşıyan el değişir.</blockquote>
+
+  <p>Ve damga burna vurulmuştu. Burun secdede yere değdiğinde, damganın yerine nur konur.</p>
+
+  <div class="hu">Hu</div>
+
+  <p class="son">Bu yazı bir tefsir iddiası taşımaz; Kalem Suresi'nin 9–16. ayetleri üzerine bir tefekkür çalışmasıdır.<br><a href="/">deeploveuniverse</a></p>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('toggle');
+    function set(gece) {
+      document.body.classList.toggle('gece', gece);
+      btn.textContent = gece ? '☀ Gündüz' : '☾ Gece';
+      try { localStorage.setItem('deeplove-mod', gece ? 'gece' : 'gunduz'); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('deeplove-mod'); } catch (e) {}
+    set(saved === 'gece');
+    btn.addEventListener('click', function () {
+      set(!document.body.classList.contains('gece'));
+    });
+  })();
+</script>
+</body>
+</html>
