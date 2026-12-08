@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="gece">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesbihin İpi — Zaman, Mekân ve Ân · Zâhir · Bâtın · Hâl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --paper: #fbf8f1;
+    --ink: #2b2620;
+    --soft: #6b6155;
+    --accent: #8a6a2f;
+    --line: rgba(138, 106, 47, 0.28);
+    --glow: rgba(138, 106, 47, 0.08);
+  }
+  [data-theme="gece"] {
+    --bg: #0e1116;
+    --paper: #141821;
+    --ink: #e8e1d3;
+    --soft: #a39a8a;
+    --accent: #c9a961;
+    --line: rgba(201, 169, 97, 0.25);
+    --glow: rgba(201, 169, 97, 0.07);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.22rem;
+    line-height: 1.75;
+    transition: background .6s ease, color .6s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+  .toggle {
+    position: fixed; top: 1rem; right: 1rem; z-index: 10;
+    background: var(--paper); color: var(--accent);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: .35rem .9rem; font-family: inherit; font-size: .95rem;
+    cursor: pointer; letter-spacing: .04em;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 4.5rem 1.4rem 5rem; }
+  .basmala {
+    font-family: "Amiri", serif; text-align: center; color: var(--accent);
+    font-size: 1.7rem; margin-bottom: 2.2rem; direction: rtl;
+  }
+  header { text-align: center; margin-bottom: 3rem; }
+  h1 {
+    font-weight: 500; font-size: 2.5rem; line-height: 1.2; margin: 0 0 .4rem;
+    letter-spacing: .01em;
+  }
+  .sub { color: var(--soft); font-style: italic; font-size: 1.1rem; margin: 0; }
+  .triad { color: var(--accent); letter-spacing: .25em; font-size: .9rem; margin-top: 1rem; text-transform: uppercase; }
+  .opening {
+    margin: 2.5rem auto 0; padding: 1.4rem 1.2rem; border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line); max-width: 560px;
+  }
+  .ar { font-family: "Amiri", serif; direction: rtl; font-size: 1.55rem; line-height: 2; color: var(--accent); }
+  .tr { font-style: italic; color: var(--soft); font-size: 1.08rem; margin-top: .3rem; }
+  .ref { font-size: .9rem; color: var(--soft); letter-spacing: .05em; }
+  section { margin: 3.4rem 0; }
+  h2 {
+    font-weight: 500; font-size: 1.85rem; margin: 0 0 .2rem; color: var(--accent);
+    display: flex; align-items: baseline; gap: .7rem;
+  }
+  h2 .h-ar { font-family: "Amiri", serif; font-size: 1.4rem; opacity: .8; }
+  .h-sub { color: var(--soft); font-style: italic; font-size: 1rem; margin: 0 0 1.4rem; }
+  p { margin: 0 0 1.15rem; }
+  blockquote {
+    margin: 1.6rem 0; padding: 1rem 1.3rem; background: var(--glow);
+    border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0;
+  }
+  blockquote p { margin: 0; }
+  em.term { color: var(--accent); font-style: italic; }
+  .divider { text-align: center; color: var(--accent); letter-spacing: 1rem; margin: 3rem 0; opacity: .7; }
+  .masal {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    padding: 2.2rem 1.6rem; margin: 2rem 0;
+  }
+  .masal h3 {
+    text-align: center; font-weight: 500; font-size: 1.55rem; margin: 0 0 1.6rem; font-style: italic;
+  }
+  .masal p:first-of-type::first-letter {
+    float: left; font-size: 3.4rem; line-height: .9; padding: .25rem .5rem 0 0; color: var(--accent);
+  }
+  .dialog { padding-left: 1rem; border-left: 1px dashed var(--line); margin: 1.2rem 0; }
+  .dialog p { margin: 0 0 .5rem; }
+  .closing { text-align: center; margin-top: 4rem; }
+  .hu { font-family: "Amiri", serif; font-size: 2.4rem; color: var(--accent); }
+  .note {
+    margin-top: 2.5rem; font-size: .95rem; color: var(--soft); text-align: center; font-style: italic;
+  }
+  .home { display: block; text-align: center; margin-top: 1.5rem; color: var(--accent); text-decoration: none; font-size: 1rem; letter-spacing: .08em; }
+  .home:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<button class="toggle" id="toggle" aria-label="Gece / gündüz">☾ gece</button>
+
+<main>
+  <div class="basmala">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+
+  <header>
+    <h1>Tesbihin İpi</h1>
+    <p class="sub">Zaman, Mekân ve Ân üzerine bir seher tefekkürü</p>
+    <div class="triad">Zâhir · Bâtın · Hâl</div>
+
+    <div class="opening">
+      <div class="ar">وَمَا أَمْرُنَا إِلَّا وَاحِدَةٌ كَلَمْحٍ بِالْبَصَرِ</div>
+      <div class="tr">“Bizim emrimiz, göz kırpması gibi tek bir emirdir.”</div>
+      <div class="ref">Kamer 54:50</div>
+    </div>
+  </header>
+
+  <!-- ZÂHİR -->
+  <section>
+    <h2>Zâhir <span class="h-ar">ظاهر</span></h2>
+    <p class="h-sub">Söz, kavram, gelenek</p>
+
+    <p>Bir seher vakti sorulan bir soruyla başlayalım: Mekân, cisimlerin üst üste oturmasını engelleyen şeyse, zaman da olayların üst üste oturmasını engelleyen şey midir?</p>
+
+    <p>Filozoflar da bu kapıya varmıştır. Leibniz’e göre mekân, <em class="term">bir arada var olanların düzenidir</em>; zaman ise <em class="term">birbirini takip edenlerin düzenidir</em>. Mekân iki cismi ayrı yerlere koyar, zaman iki hâli ayrı anlara. Biri yan yana durmayı, öbürü art arda gelmeyi mümkün kılar.</p>
+
+    <p>Arapçada <em class="term">mekân</em> “olmak” (<em>kevn</em>) kökünden gelir ve bir şeyin <em>olduğu yer</em> demektir. <em class="term">Zamân</em> ise ölçülen, sayılan süredir. Kelâm âlimleri zamanı, bilinen bir yenilenmenin bilinmeyen bir yenilenmeyle ölçülmesi diye tarif etmiştir. Yani zaman kendi başına bir kap değildir. Değişen şeylerin birbirine göre sırasıdır.</p>
+
+    <p>Bu sıranın ardında ise bitmeyen bir tazelik vardır:</p>
+
+    <blockquote>
+      <div class="ar">كُلَّ يَوْمٍ هُوَ فِي شَأْنٍ</div>
+      <p class="tr">“O, her an yeni bir iştedir.” <span class="ref">— Rahmân 55:29</span></p>
+    </blockquote>
+
+    <p>Bir hadis-i şerifte de <em>“Dehre sövmeyin, çünkü dehr Allah’tır”</em> buyrulur. Zamanın akışını yöneten O’dur. Zamandan şikâyet eden, aslında zamanın Sahibi’ne yönelmiş olur.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- BÂTIN -->
+  <section>
+    <h2>Bâtın <span class="h-ar">باطن</span></h2>
+    <p class="h-sub">Sembol, işaret, iç katman</p>
+
+    <p>İbn Arabî’nin dilinde bu mesele daha da incelir: <em class="term">Lâ tekrâra fi’t-tecellî</em>, yani tecellide tekrar yoktur. Âlem her an yeniden yaratılır (<em class="term">halk-ı cedîd</em>), birbirine benzeyen ama asla aynı olmayan suretlerle yenilenir (<em class="term">tecdîd-i emsâl</em>).</p>
+
+    <p>O hâlde zaman, Hakk’ın tecellilerinin birbirinin üstüne binmemesinin, her birinin kendi ânına sığmasının adıdır. Kul o tecellileri ancak tane tane taşıyabilir. Bu yüzden zaman bir merhamettir: Hepsi bir anda gelseydi kalp dayanamazdı.</p>
+
+    <p>Ama bu ayrım bizim tarafımızda geçerlidir. Hak katında emir <em>tek</em>tir ve bir göz kırpması gibidir. Orada sabah ile akşam yoktur. Her şey <em class="term">ân-ı dâim</em>de, sürekli şimdide, iç içe durur. Bizim “önce” ve “sonra” dediğimiz şey, tek bir “Ol” sözünün bizim gözümüzde açılmış hâlidir.</p>
+
+    <p>Bu sırrı belki en iyi bir masal anlatır.</p>
+
+    <div class="masal">
+      <h3>Halıcı Kadın ile Tesbihçi Çocuk</h3>
+
+      <p>Çok eski zamanlarda, zaman daha yokken, yalnızca bir Nokta vardı. Nokta güzeldi ama kendini görecek bir göz yoktu. Bir gün içinden bir hasret geçti: <em>bilinmek istedi.</em> “Ol” dedi.</p>
+
+      <p>Söz ağzından çıkar çıkmaz her şey aynı anda dışarı taştı. Bütün güller, bütün gözyaşları, bütün sabahlar, bütün vedalar bir anda geldi ve hepsi Noktanın kapısında üst üste yığıldı. Gül dikenin içine girdi, sabah gecenin içinde boğuldu. Her şey vardı ama hiçbir şey görünmüyordu. Çünkü hepsi aynı yerde, aynı anda bağırıyordu.</p>
+
+      <p>Nokta bu kalabalığa baktı ve iki kul yarattı.</p>
+
+      <p>Birincisi yaşlı bir halıcı kadındı. Elinde uçsuz bucaksız bir halı vardı. Halıyı serdi ve her şeye “Senin yerin burası, seninki şurası” dedi. Gül bir köşeye oturdu, diken onun yanına. Dağ uzağa çekildi, deniz önüne yayıldı. İlk kez birbirlerini gördüler, çünkü aralarında <em>mesafe</em> vardı. Kadının adı <strong>Mekân</strong>dı.</p>
+
+      <p>Ama hâlâ bir sıkıntı vardı. Sabahla akşam aynı halının üstünde yan yana duruyor, kavuşma ile ayrılık birbirinin elini tutuyordu. Kalp ikisini birden taşıyamıyordu.</p>
+
+      <p>Bunun üzerine Nokta ikinci kulu yarattı: küçük, sessiz bir tesbihçi çocuk. Elinde hiç bitmeyen bir ip vardı. Çocuk her şeyi tane tane o ipe dizdi. Önce sabahı taktı, sonra öğleyi, sonra akşamı. Önce tohumu, sonra filizi, sonra meyveyi. Ve her taneyi geçirirken fısıldadı: “Sen şimdi. Sonra o.” Çocuğun adı <strong>Zaman</strong>dı.</p>
+
+      <p>Bir derviş bu çocuğu yolda gördü ve sordu:</p>
+      <div class="dialog">
+        <p>— Bu ip nereden gelip nereye gidiyor?</p>
+        <p>Çocuk gülümsedi:</p>
+        <p>— Taneler çok, ip bir. İp Noktanın kendisidir.</p>
+        <p>— Peki ben o ipe nasıl dokunurum?</p>
+        <p>— Geçen tanelere bakarsan elinden kayar, gelecek taneleri sayarsan da yorulursun. Sadece <em>şu an</em> parmağının altındaki taneyi tut. İpe dokunduğun tek yer orası.</p>
+      </div>
+
+      <p>Derviş durdu. Parmağının altında tek bir tane vardı: bir nefes. Onu tuttu ve ilk kez ipin sıcaklığını hissetti. O sıcaklık, en başta “Ol” diyen sesin sıcaklığıydı.</p>
+
+      <p>Derler ki halıcı kadın ile tesbihçi çocuk hâlâ çalışır. Biri her şeyi yerine koyar, öbürü sırasına. Ama ikisinin de bildiği bir sır vardır: Tesbihin imamesinde bütün taneler yeniden Noktada buluşur. O imameye <strong>Ân</strong> derler.</p>
+    </div>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- HÂL -->
+  <section>
+    <h2>Hâl <span class="h-ar">حال</span></h2>
+    <p class="h-sub">Kalpte ve gündelik hayatta</p>
+
+    <p>Kalp de bir mekân gibidir. Aynı anda iki şey o kalbe tam olarak sığmaz. Dünün pişmanlığı ile yarının kaygısı bu ânın üstüne yığıldığında kalp, masaldaki o ilk kalabalığa döner: Her şey vardır ama hiçbir şey görünmez.</p>
+
+    <p>Zamanı bize verilmiş bir sıra olarak görürsek her ânı tek bir tecelliye açabiliriz. Ehlullah buna <em class="term">ibnü’l-vakt</em>, yani vaktin çocuğu olmak der. Vaktin çocuğu geçmişin yükünü de geleceğin hesabını da bu âna taşımaz. Parmağının altındaki taneyi tutar.</p>
+
+    <p>Ve belki en şaşırtıcı olanı şudur: Kalpte ne çok şey var. Nefes bize her an dokunuyor ama biz nefesi arıyoruz. Balığın “deniz nerede?” diye sorması gibi. Aradığımız şey, aramayı mümkün kılan şeyin ta kendisidir.</p>
+
+    <blockquote>
+      <div class="ar">وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ</div>
+      <p class="tr">“Biz ona şah damarından daha yakınız.” <span class="ref">— Kâf 50:16</span></p>
+    </blockquote>
+
+    <p>Kalpteki kalabalık belki de nefesi örten perdedir. Arayış durduğunda ise nefes zaten oradadır. Çünkü hiç gitmemişti.</p>
+
+    <p>Bu yazıyı okurken bir an durmak yeter. Bir nefes almak, onu fark etmek, parmağın altındaki taneyi hissetmek. İpe dokunulan yer orasıdır.</p>
+  </section>
+
+  <div class="closing">
+    <div class="hu">هُو</div>
+  </div>
+
+  <p class="note">Bu metin bir tefekkür çalışmasıdır; tefsir iddiası taşımaz.</p>
+  <a class="home" href="/">← ana sayfa</a>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('toggle');
+    var saved = null;
+    try { saved = localStorage.getItem('deeplove-theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    function label() {
+      btn.textContent = root.getAttribute('data-theme') === 'gece' ? '☾ gece' : '☀ gündüz';
+    }
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'gece' ? 'gunduz' : 'gece';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('deeplove-theme', next); } catch (e) {}
+      label();
+    });
+  })();
+</script>
+</body>
+</html>
