@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dâbbe'den İns'e: Bir Yolculuğa Davet</title>
+<meta name="description" content="Dâbbe'den ins'e, beş durak ve bir merkez: Zâhir, Bâtın ve Hâl katmanlarıyla bir tefekkür daveti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --paper: #fbf8f1;
+    --ink: #2b261f;
+    --soft: #6d6355;
+    --faint: #b9ad98;
+    --accent: #8a5a2b;
+    --accent-soft: rgba(138, 90, 43, 0.08);
+    --rule: rgba(43, 38, 31, 0.14);
+  }
+  html.gece {
+    --bg: #12100d;
+    --paper: #18150f;
+    --ink: #e9e1d2;
+    --soft: #a89c87;
+    --faint: #5c5345;
+    --accent: #d4a86a;
+    --accent-soft: rgba(212, 168, 106, 0.07);
+    --rule: rgba(233, 225, 210, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.18rem;
+    line-height: 1.75;
+    transition: background 0.6s ease, color 0.6s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+  .toggle {
+    position: fixed;
+    top: 1.1rem;
+    right: 1.1rem;
+    z-index: 10;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--accent);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.6s ease, border-color 0.6s ease;
+  }
+  .toggle svg { width: 1.2rem; height: 1.2rem; }
+  .toggle .ay { display: none; }
+  html.gece .toggle .gunes { display: none; }
+  html.gece .toggle .ay { display: block; }
+
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 5.5rem 1.5rem 6rem;
+  }
+
+  header { text-align: center; margin-bottom: 4.5rem; }
+  .halka { width: 7.5rem; height: 7.5rem; margin: 0 auto 2.2rem; display: block; }
+  .halka circle.yol { fill: none; stroke: var(--faint); stroke-width: 0.6; }
+  .halka circle.durak { fill: var(--accent); opacity: 0.55; }
+  .halka circle.merkez { fill: none; stroke: var(--accent); stroke-width: 0.8; }
+  .halka circle.nokta { fill: var(--accent); }
+  .halka { animation: don 120s linear infinite; }
+  @keyframes don { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .halka { animation: none; } }
+
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 7vw, 3.3rem);
+    line-height: 1.12;
+    margin: 0 0 0.8rem;
+    letter-spacing: 0.005em;
+  }
+  h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .alt {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    color: var(--soft);
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  .davet p:first-of-type::first-letter {
+    font-family: "Cormorant Garamond", serif;
+    float: left;
+    font-size: 4.2rem;
+    line-height: 0.85;
+    padding: 0.35rem 0.6rem 0 0;
+    color: var(--accent);
+  }
+  .not {
+    text-align: center;
+    font-style: italic;
+    color: var(--soft);
+    margin-top: 2rem;
+  }
+
+  .ayrac {
+    text-align: center;
+    color: var(--faint);
+    letter-spacing: 1.2rem;
+    margin: 4rem 0 3.5rem;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+
+  section.durak { margin: 0 0 1rem; }
+  .sira {
+    display: block;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    text-align: center;
+    font-size: clamp(1.8rem, 5vw, 2.3rem);
+    line-height: 1.2;
+    margin: 0 0 2rem;
+  }
+  blockquote {
+    margin: 0 0 2.4rem;
+    padding: 1.6rem 1.8rem;
+    background: var(--accent-soft);
+    border-left: 2px solid var(--accent);
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 1.32rem;
+    line-height: 1.6;
+    transition: background 0.6s ease;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.7rem;
+    font-style: normal;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: var(--soft);
+  }
+
+  .katman { margin: 0 0 1.6rem; }
+  .katman h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.35rem;
+  }
+  .katman p { margin: 0; }
+  .katman.hal {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.4rem;
+    margin-top: 2rem;
+  }
+  .katman.hal p { font-style: italic; }
+
+  p { margin: 0 0 1.3rem; }
+  i, em { font-style: italic; }
+
+  .cagri h2 { margin-bottom: 2.2rem; }
+  .fatiha {
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--accent);
+    margin: 2.2rem 0;
+  }
+  .hu {
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin: 3.5rem 0 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 4rem;
+    color: var(--faint);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 1.1rem; }
+    main { padding-top: 4.5rem; }
+    blockquote { padding: 1.3rem 1.3rem; font-size: 1.22rem; }
+  }
+</style>
+<script>
+  (function () {
+    try {
+      var k = localStorage.getItem("mod");
+      if (k === "gece" || (!k && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("gece");
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<button class="toggle" id="toggle" aria-label="Gece ve gündüz modu arasında geç">
+  <svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  <svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+</button>
+
+<main>
+
+  <header>
+    <svg class="halka" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="yol" cx="50" cy="50" r="38"/>
+      <circle class="durak" cx="50" cy="12" r="2.6"/>
+      <circle class="durak" cx="86.1" cy="38.3" r="2.6"/>
+      <circle class="durak" cx="72.3" cy="80.7" r="2.6"/>
+      <circle class="durak" cx="27.7" cy="80.7" r="2.6"/>
+      <circle class="durak" cx="13.9" cy="38.3" r="2.6"/>
+      <circle class="merkez" cx="50" cy="50" r="7"/>
+      <circle class="nokta" cx="50" cy="50" r="1.6"/>
+    </svg>
+    <h1>Dâbbe'den <em>İns'e</em></h1>
+    <p class="alt">Bir yolculuğa davet</p>
+  </header>
+
+  <section class="davet">
+    <p>Yeryüzünde kıpırdayan her şey bir yolun başında durur. Bu yazı o yola bir çağrıdır.</p>
+    <p>Kur'an aynı kelimeyle hem karıncayı hem bizi anar: dâbbe. Yerde kıpırdayan, rızkının peşinde yürüyen canlı. Ama aynı Kitap bize başka bir isim de verir: ins. Ünsiyet eden, ısınan, yakınlaşan. Bir de unutan.</p>
+    <p>İkisinin arası bir ömürlük mesafe. Ama bu mesafe bir yaratılıştan ötekine geçmek değil; aynı yaratılış içinde emanet edilen istidadın hakkını vermektir. Acıkan, susayan, uyuyan beden yerinde kalır; değişen nazardır. Kimi o mesafeyi hiç yürümez, kimi tek bir secdede alır. Aşağıdaki beş durak bir harita değil; aralık bir kapıdan düşen ışık. Her durakta ayet önce zâhiriyle konuşacak, sonra bâtınıyla fısıldayacak, sonra hâl olarak kalbe inmeyi bekleyecek.</p>
+    <p class="not">Bu bir tefsir iddiası değil, bir tefekkür davetidir.</p>
+  </section>
+
+  <div class="ayrac" aria-hidden="true">· · ·</div>
+
+  <section class="durak">
+    <span class="sira">Birinci durak</span>
+    <h2>Dâbbe</h2>
+    <blockquote>Yeryüzünde kıpırdayan hiçbir canlı yoktur ki rızkı Allah'a ait olmasın.<cite>Hûd 11:6</cite></blockquote>
+    <div class="katman">
+      <h3>Zâhir</h3>
+      <p>Dâbbe, <i>d-b-b</i> kökünden gelir: ağır ağır yürümek, yere yakın ilerlemek. Klasik müfessirler kelimeyi yeryüzünde hareket eden her canlıyı kapsayan geniş bir isim olarak okur; insan da bu kapsamın içindedir. Enfâl 22'de kelime keskinleşir: Allah katında dâbbelerin en kötüsü, akletmeyen sağırlar ve dilsizlerdir.</p>
+    </div>
+    <div class="katman">
+      <h3>Bâtın</h3>
+      <p>Dâbbe oluşumuz bir kusur değil, yaratılmışlığımızın bir veçhesidir. Kur'an canlıları "sizin gibi ümmetler" diye anar (En'âm 6:38); hepsinin O'nu tesbih ettiğini, ama bizim o tesbihi anlamadığımızı söyler (İsrâ 17:44). Hayvan fıtratına sadıktır. Mesele, insanın nazarının yalnızca toprağa ve rızka bağlanmasıdır; o zaman kendisine emanet edilen öteki istidatlar perdelenir. Nefs-i emmâre dâbbenin kendisi değildir; onun hâkimiyeti bu perdeyi kalınlaştırır. Ayet önce teselli eder: rızkın O'nun üzerinde. Rızkına koşarken rızkın sahibini unutma; gayretini değil, gayretine olan itimadını teslim et.</p>
+    </div>
+    <div class="katman hal">
+      <h3>Hâl</h3>
+      <p>Gün içinde kaç kez yalnızca kıpırdadığını fark et. Telefona uzanan el, kendiliğinden kabaran öfke, düşünmeden atılan adım. Fark etmek, nazarın ilk kez yerden kalkmasıdır.</p>
+    </div>
+  </section>
+
+  <div class="ayrac" aria-hidden="true">· · ·</div>
+
+  <section class="durak">
+    <span class="sira">İkinci durak</span>
+    <h2>En'âm</h2>
+    <blockquote>Onların kalpleri vardır ama onunla kavramazlar; gözleri vardır ama onunla görmezler; kulakları vardır ama onunla işitmezler. Onlar hayvanlar gibidir, hatta daha da şaşkındırlar.<cite>A'râf 7:179</cite></blockquote>
+    <div class="katman">
+      <h3>Zâhir</h3>
+      <p>En'âm; deve, sığır, koyun gibi sürü hayvanlarıdır. <i>Bel hum edall</i>, "hatta onlar daha da yolunu şaşırmıştır" demektir. Müfessirler farkı şöyle açıklar: hayvan kendisine verilen fıtratı yaşar, insan ise kendisine verilen kalbi, gözü ve kulağı kullanmadığında fıtratının altına düşer.</p>
+    </div>
+    <div class="katman">
+      <h3>Bâtın</h3>
+      <p>İkinci durak bir uyarıdır, ama hayvana değil insana. Hayvan fıtratına sadık kalır; insan ise emanete ihanet ettiğinde onun da altına düşer. Mesele hayvanlık değil, emanetin hakkını vermemektir. Aletler tamam, ama sahibi uyuyor. Kalp burada bir organ değil, bir kapıdır. Göz bakar, kalp görür. Kulak duyar, kalp işitir. Dâbbe ile ins arasındaki ilk eşik, aletlerin sahibine dönmesidir.</p>
+    </div>
+    <div class="katman hal">
+      <h3>Hâl</h3>
+      <p>Bugün bir şeye gerçekten bak: bir yüze, bir ağaca, ezberindeki bir ayete. Bakışın kalbe kadar inmesine izin ver. Baktığın ile gördüğün arasındaki fark, bu durağın ödevidir.</p>
+    </div>
+  </section>
+
+  <div class="ayrac" aria-hidden="true">· · ·</div>
+
+  <section class="durak">
+    <span class="sira">Üçüncü durak</span>
+    <h2>Dâbbetü'l-arz</h2>
+    <blockquote>Söz başlarına geldiğinde, onlar için yerden bir dâbbe çıkarırız; o da onlara insanların âyetlerimize yakînen inanmadıklarını söyler.<cite>Neml 27:82</cite></blockquote>
+    <div class="katman">
+      <h3>Zâhir</h3>
+      <p>Dâbbetü'l-arz, kıyamet alametleri arasında sayılan, yerden çıkıp insanlarla konuşan bir varlıktır. Mahiyeti hakkındaki rivayetler çeşitlidir. Ayet onun ne olduğunu değil, ne söylediğini öne çıkarır: insanlar âyetlere yakîn ile inanmadılar.</p>
+    </div>
+    <div class="katman">
+      <h3>Bâtın</h3>
+      <p>İnsanları uyaranın bir dâbbe oluşu ince bir soru bırakır: insan sözün hakkını vermeyince, söz kimin ağzından gelir? Bundan sonrası ayetin muradına dair bir hüküm değil, ayet vesilesiyle yapılan bir nefis muhasebesidir. İnsan içinde neyi beslerse, gün gelir o konuşmaya başlar. O zaman konuşan artık biz değiliz; beslediğimiz dürtüler bizden konuşur. Her insanın küçük bir kıyameti vardır ve o kıyamette ilk konuşan, beslediğimiz şeydir. Kur'an başka bir yerde ağızların mühürlendiği, ellerin konuştuğu, ayakların şahitlik ettiği bir günden haber verir (Yâsîn 36:65). İnsan sustuğunda yalnızca sükût başlamaz; yaşayışının şahitliği de işitilmeye başlar.</p>
+    </div>
+    <div class="katman hal">
+      <h3>Hâl</h3>
+      <p>Bugün ağzından çıkan sözleri dinle. Hangisi senin, hangisi beslediğin dürtülerin? Öfkeyle, hırsla, korkuyla söylenen söz yerden çıkan sözdür. Susmak bazen dâbbeyi yerine geri göndermektir.</p>
+    </div>
+  </section>
+
+  <div class="ayrac" aria-hidden="true">· · ·</div>
+
+  <section class="durak">
+    <span class="sira">Dördüncü durak</span>
+    <h2>Esfel-i sâfilîn ve ahsen-i takvîm</h2>
+    <blockquote>Biz insanı en güzel biçimde yarattık. Sonra onu aşağıların en aşağısına indirdik. Ancak iman edip salih amel işleyenler müstesna.<cite>Tîn 95:4–6</cite></blockquote>
+    <div class="katman">
+      <h3>Zâhir</h3>
+      <p><i>Takvîm</i>, bir şeyi dosdoğru ayağa kaldırmak, kıvamına getirmektir. <i>Esfel-i sâfilîn</i> ise aşağıların aşağısıdır. Müfessirlerin bir kısmı bunu ihtiyarlığın düşkünlüğü, bir kısmı manevi düşüş olarak okur.</p>
+    </div>
+    <div class="katman">
+      <h3>Bâtın</h3>
+      <p>İnsan yolculuğa aşağıdan başlamaz, ahsen-i takvîmden başlar. Toprak bu inişin adı değildir; tevazuun, bereketin ve yeniden dirilişin remzidir. İblis "beni ateşten, onu çamurdan yarattın" diye övündüğünde (A'râf 7:12), Âdem'in toprağı bambaşka bir hikmet fısıldar. Düşüş toprağa inmek değil, topraktan yaratıldığını unutmaktır. Bu yüzden yol bir icat değil, bir hatırlayıştır; Dâbbe'den ins'e yürümek eve dönmektir. İstisna kapısı açıktır: iman ve salih amel, inişin ipini tersinden tutmaktır. O ipin kendisi de bir lütuftur: Âdem, düştüğü yerden kalkmak için gereken kelimeleri de Rabbinden aldı (Bakara 2:37).</p>
+    </div>
+    <div class="katman hal">
+      <h3>Hâl</h3>
+      <p>Düştüğün yeri inkâr etme, ama kendini düştüğün yerden ibaret de sanma; yaratıldığın yerden bak. Kusurlarını sayarken bile ilk suretin hâlâ sende saklı. Bugün tek bir salih amel, o suretten bir kıvılcımı yeniden yakar.</p>
+    </div>
+  </section>
+
+  <div class="ayrac" aria-hidden="true">· · ·</div>
+
+  <section class="durak">
+    <span class="sira">Beşinci durak</span>
+    <h2>İns</h2>
+    <blockquote>Cinleri ve insanları ancak bana kulluk etsinler diye yarattım.<cite>Zâriyât 51:56</cite></blockquote>
+    <div class="katman">
+      <h3>Zâhir</h3>
+      <p>İns, <i>e-n-s</i> kökünden gelir: ünsiyet, yakınlık, ısınıp alışmak. Hz. Mûsâ'nın gecede söylediği <i>innî ânestu nâran</i>, "ben bir ateş fark ettim" (Tâhâ 20:10), aynı köktendir. Kesin bir etimoloji olmasa da klasik bir yorum insanı <i>nisyan</i>a, unutmaya da bağlar. Tasavvuf geleneği ayetteki <i>li-ya'budûn</i>u <i>li-ya'rifûn</i> diye, "beni tanısınlar diye" okur. Marifet kulluğun yerine geçmez; onu derinleştirir.</p>
+    </div>
+    <div class="katman">
+      <h3>Bâtın</h3>
+      <p>Yolun sonunda bir isim var ve o isim bir yakınlıktır. İşârî bir okumayla ins, Hakk'la ünsiyet edendir. Unutan da odur; ama ancak tanıyan unutabilir. Unutmak, bir zamanlar bilmiş olmanın izidir. Dâbbe rızkını arar, ins ateşi fark eder ve ona doğru yürür: "Siz burada kalın, ben bir ateş gördüm." Ama bu ünsiyetin iki kanadı vardır: muhabbet ve haşyet. Allah'tan, kulları içinden ancak bilenler hakkıyla korkar (Fâtır 35:28). Marifet arttıkça edep de artar.</p>
+    </div>
+    <div class="katman hal">
+      <h3>Hâl</h3>
+      <p>Ünsiyet bazen bir anda lütfedilir, bazen bir ömür terbiye edilir; kula düşen, kapıda sadakatle beklemektir. Her gün aynı vakitte, aynı secdede, aynı zikirde. Kalp ısındığı yere döner. Bugün Hakk'ı fark ettiğin tek bir anı yakala ve orada biraz daha uzun kal.</p>
+    </div>
+  </section>
+
+  <div class="ayrac" aria-hidden="true">· · ·</div>
+
+  <section class="cagri">
+    <span class="sira">Merkez</span>
+    <h2>Yola çağrı</h2>
+    <p>Bu beş durak bir sıra değil, bir halkadır. Bir makamı idrak etmek, o makamın sahibi olmak demek değildir. Dün nasip olan basiret bugün perdelenebilir; bir gün insanlık emanetinin şuuruyla yaşarız, ertesi gün yeniden gafletin çekimine kapılırız. Yol, bu dönüşlerin farkına varılarak yürünür.</p>
+    <p>Halkanın bir de görünmeyen merkezi var: abd. İsrâ sûresi, Efendimiz'in ﷺ en büyük ikramlarından birini anlatırken onu tek bir vasıfla anar: <i>bi-abdihî</i>, kulunu (İsrâ 17:1). Mi'racın kapısında bile kulluk durur. İnsan ünsiyet eder, marifete erer, muhabbetle yanar; ama bütün bunların içinde kul kalmaya niyet eder. Yolun başında da ortasında da sonunda da kulluk vardır; değişen kulluğumuz değil, ona dair şuurumuzdur.</p>
+    <p>Dâbbe olmak yaratılışımızın, ins olmak istidadımızın, abd olmak ise yaratılış gayemizin adıdır. Her an yeniden yardıma muhtaç olduğumuz için yolun duası baştan bellidir:</p>
+    <p class="fatiha">İyyâke na'budu ve iyyâke nesta'în.</p>
+    <p>Önümüzdeki yazılarda her durağı ayrı ayrı açacağız. Şimdilik yalnızca kapıyı aralıyoruz. İçeri girmek isteyen başını yerden kaldırsın ve dinlesin. Yolculuk başı yerden kaldırmakla başlar, secdede onu yeniden yere koymakla derinleşir. Toprak aynı toprak, baş aynı baş; değişen yöneliştir.</p>
+    <p class="hu">Hû</p>
+  </section>
+
+  <footer>deeplove · bir tefekkür çalışması</footer>
+
+</main>
+
+<script>
+  document.getElementById("toggle").addEventListener("click", function () {
+    var gece = document.documentElement.classList.toggle("gece");
+    try { localStorage.setItem("mod", gece ? "gece" : "gunduz"); } catch (e) {}
+  });
+</script>
+</body>
+</html>
