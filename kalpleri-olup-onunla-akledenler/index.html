@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalpleri Olup Onunla Akledenler</title>
+<meta name="description" content="Hac 46 üzerine bir tefekkür: akıl ile kalp aynı kıbleye yöneldiğinde insan nasıl mutmain olur?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("deeplove-tema"); } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  :root {
+    --zemin: #EEE8DC;
+    --yuzey: #E4DAC6;
+    --murekkep: #3E2C17;
+    --soluk: #7A6444;
+    --lacivert: #7A5718;
+    --altin: #9C7426;
+    --cizgi: rgba(62, 44, 23, 0.18);
+    --varak: linear-gradient(100deg, #6E4C14 0%, #A9802F 28%, #D4B260 48%, #9A7225 68%, #6A4812 100%);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --zemin: #0A1020;
+      --yuzey: #111A30;
+      --murekkep: #E6D3A6;
+      --soluk: #B09A70;
+      --lacivert: #DDB861;
+      --altin: #C99A3E;
+      --varak: linear-gradient(100deg, #A87B2C 0%, #E9CC7E 30%, #FFF0BE 47%, #D6AE52 64%, #9C7026 100%);
+      --cizgi: rgba(230, 211, 166, 0.16);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --zemin: #0A1020;
+    --yuzey: #111A30;
+    --murekkep: #E6D3A6;
+    --soluk: #B09A70;
+    --lacivert: #DDB861;
+    --altin: #C99A3E;
+    --varak: linear-gradient(100deg, #A87B2C 0%, #E9CC7E 30%, #FFF0BE 47%, #D6AE52 64%, #9C7026 100%);
+    --cizgi: rgba(230, 211, 166, 0.16);
+    color-scheme: dark;
+  }
+
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: inherit; }
+
+  body {
+    margin: 0;
+    background: var(--zemin);
+    color: var(--murekkep);
+    font-family: "Spectral", Georgia, "Times New Roman", serif;
+    font-weight: 300;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    transition: background-color .6s ease, color .6s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 0;
+    font-size: .95rem;
+  }
+  .ust a { color: var(--soluk); text-decoration: none; }
+  .ust a:hover { color: var(--murekkep); }
+
+  .tema {
+    font: inherit;
+    font-size: .95rem;
+    color: var(--soluk);
+    background: none;
+    border: 1px solid var(--cizgi);
+    border-radius: 2rem;
+    padding: .35rem .9rem .35rem .7rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tema:hover { color: var(--murekkep); border-color: var(--soluk); }
+  .tema svg { width: 1rem; height: 1rem; }
+  .tema .ay { display: none; }
+  :root[data-theme="dark"] .tema .gunes { display: none; }
+  :root[data-theme="dark"] .tema .ay { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tema .gunes { display: none; }
+    :root:not([data-theme="light"]) .tema .ay { display: inline; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--lacivert);
+    outline-offset: 3px;
+  }
+
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  header.baslik { padding: 5rem 0 3rem; }
+  header.baslik h1 {
+    font-weight: 300;
+    font-size: clamp(2.3rem, 7vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  header.baslik p {
+    margin: .9rem 0 0;
+    font-style: italic;
+    color: var(--soluk);
+    font-size: 1.25rem;
+  }
+
+  .ayet {
+    font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+    direction: rtl;
+    text-align: right;
+    font-size: clamp(1.7rem, 5vw, 2.15rem);
+    line-height: 2.1;
+    color: var(--lacivert);
+    margin: 2.2rem 0 .6rem;
+  }
+  .ayet.buyuk {
+    font-size: clamp(2rem, 6.5vw, 2.8rem);
+    line-height: 2;
+    text-align: center;
+    margin-top: 0;
+  }
+  .meal { font-style: italic; margin: 0 0 1.6rem; }
+  .meal cite { font-style: normal; color: var(--soluk); white-space: nowrap; }
+  .satir-ici { font-family: "Amiri", serif; font-size: 1.3em; color: var(--lacivert); }
+
+  section { margin-top: 4.5rem; }
+  h2 {
+    font-weight: 400;
+    font-size: 1.7rem;
+    line-height: 1.25;
+    margin: 0 0 1.4rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--cizgi);
+    padding-bottom: .6rem;
+  }
+  h2 .ar {
+    font-family: "Amiri", serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: var(--altin);
+  }
+  p { margin: 0 0 1.15rem; }
+  em { font-style: italic; }
+
+  .sual {
+    margin: 2rem 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--yuzey);
+    border-left: 2px solid var(--altin);
+    border-radius: 0 .4rem .4rem 0;
+    font-style: italic;
+    transition: background-color .6s ease;
+  }
+  .sual p:last-child { margin-bottom: 0; }
+
+  cite { font-style: normal; color: var(--soluk); white-space: nowrap; }
+
+  /* Halka: her çizgi bir kişi; ayağı yerinde kalır, eğildikçe Beyt'e uzanır */
+  .halka { margin: 3rem 0; }
+  .halka svg { display: block; width: min(100%, 23rem); margin: 0 auto; }
+  .halka rect { fill: var(--murekkep); }
+  .halka line {
+    stroke: var(--soluk); stroke-width: 4; stroke-linecap: round; opacity: .5;
+    transform-box: fill-box; transform-origin: 100% 50%;
+  }
+  .halka line.iki { stroke: var(--altin); stroke-width: 6; opacity: 1; }
+  .halka.basla line { animation: namaz 11s ease-in-out both; }
+  @keyframes namaz {
+    0%, 14%  { transform: scaleX(.06); }
+    26%, 44% { transform: scaleX(.6); }
+    54%, 66% { transform: scaleX(.06); }
+    82%, 100% { transform: scaleX(1); }
+  }
+
+  .egil {
+    margin: 2.6rem 0;
+    font-size: clamp(1.5rem, 4.6vw, 2rem);
+    line-height: 1.5;
+    color: var(--altin);
+  }
+  .egil span { display: block; }
+  .egil span:nth-child(2) { padding-left: 14%; }
+  .egil span:nth-child(3) { padding-left: 28%; }
+
+  .dua { margin-top: 5.5rem; text-align: center; }
+  .dua p:not(.ayet) { margin-bottom: 1.8rem; font-size: min(1em, 4vw); }
+  .dua .ayet.buyuk { margin: 3rem 0 .4rem; }
+  .dua .son { font-style: italic; color: var(--soluk); }
+
+  .kaynak { font-size: .95rem; line-height: 1.65; color: var(--soluk); }
+  .kaynak h2 { font-size: 1.25rem; }
+  .kaynak ul { margin: 0; padding-left: 1.1rem; }
+  .kaynak li { margin-bottom: .6rem; }
+  .kardes { margin: 3.5rem 0 0; text-align: center; color: var(--soluk); }
+  .kardes a { color: var(--lacivert); text-underline-offset: .25em; }
+
+  footer {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    color: var(--soluk);
+    font-size: .95rem;
+    border-top: 1px solid var(--cizgi);
+  }
+  footer a { color: var(--soluk); }
+
+  /* Altın varak: başlık, büyük âyetler ve başlık yanındaki Arapça kelimeler */
+  header.baslik h1, .ayet.buyuk, h2 .ar {
+    background: var(--varak);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--altin);
+  }
+  @media (forced-colors: active) {
+    header.baslik h1, .ayet.buyuk, h2 .ar {
+      background: none; -webkit-text-fill-color: currentColor;
+    }
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 1.07rem; }
+    header.baslik { padding-top: 3.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body, .sual { transition: none; }
+    .halka.basla line { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ust">
+  <a href="https://deeploveuniverse.github.io/">deeplove</a>
+  <button class="tema" type="button" id="tema" aria-label="Gece ve gündüz modunu değiştir">
+    <svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    <span id="tema-yazi">Gündüz</span>
+  </button>
+</div>
+
+<main>
+  <header class="baslik">
+    <h1>Kalpleri Olup Onunla Akledenler</h1>
+    <p>Aynı kıbleye dönen akıl ile kalp üzerine</p>
+  </header>
+
+  <section aria-label="Başlık âyeti" style="margin-top:0">
+    <p class="ayet buyuk" lang="ar">فَتَكُونَ لَهُمْ قُلُوبٌ يَعْقِلُونَ بِهَا</p>
+    <p class="meal">“Yeryüzünde gezip dolaşmadılar mı ki kendileriyle akledecekleri kalpleri, işitecekleri kulakları olsun? Gözler kör olmaz; asıl göğüslerdeki kalpler kör olur.” <cite>(Hac, 46)</cite></p>
+    <p>Bize iki ayrı ev öğretildi. Birinde akıl oturur; ölçer, tartar, ispat ister. Ötekinde kalp oturur; sever, sezer, yanar. Aralarında da bir duvar var sandık. Ömrümüz, bir evden çıkıp ötekine sığınmakla geçti.</p>
+    <p>Âyet ise tek bir cümlede o duvarı hiç anmadan geçiyor: <em>Kalpleri olsun da onunla akletsinler.</em></p>
+  </section>
+
+  <section>
+    <h2>Zâhir <span class="ar" lang="ar">ظاهر</span></h2>
+    <p>Kur’ân’da “akıl” isim olarak hiç geçmez. Kırk dokuz yerde hep fiildir: aklederler, akletmezler mi, akledesiniz diye. Akıl orada sahip olunan bir şey olarak görünmez; yapılan bir iştir. Hac sûresi bu işin kiminle yapıldığını da söyler: kalple.</p>
+    <p>Kelimenin kökünde bir ip vardır. <em>İkāl</em>, devenin dizine bağlanan bağdır; akletmek de bağlamaktır. Görüneni görünmeyene, eseri sahibine, bugünü sonuna bağlamak.</p>
+    <p>Kalbin kökünde ise dönmek vardır. <em>Kalb</em>, hâlden hâle çevrilendir. Efendimiz’in (s.a.v.) sıkça yaptığı dua bunu bilir: “Ey kalpleri çeviren, kalbimi dînin üzere sabit kıl.”</p>
+    <p>Biri bağlar, biri döner. İlk bakışta zıt gibidirler. Oysa bağsız dönüş savrulmaktır, dönüşsüz bağ da donmak.</p>
+    <p>Âyetin hemen öncesinde iki harabe durur: terk edilmiş bir kuyu ve yüksek bir saray (Hac, 45). Müfessirler burada helâk olmuş kavimlerin izini görür. “Gezip dolaşmadılar mı?” sorusu o izlerin başında sorulur. Aynı taşlara herkesin gözü değer; ibreti, kalbiyle akleden alır.</p>
+  </section>
+
+  <section>
+    <h2>Bâtın <span class="ar" lang="ar">باطن</span></h2>
+    <p>O kuyu ile o sarayın önünde biraz daha duralım, bu defa onları içimizde seyredelim. Kuyu derine iner, suya ulaşır. Saray yükseğe çıkar, uzakları görür. İnsana hem su lâzımdır hem ufuk.</p>
+    <p>Âyette ikisi de terk edilmiştir. Kuyudan su çeken, saraydan ibretle bakan kimse kalmamıştır. İçimizde de nice derin hisler, nice yüksek fikirler durur. Peki bunlarla kulluk edecek insan nerede?</p>
+    <p>Akıl ile kalbin kavgası, her biri kendini kıble edindiğinde başlar. O zaman diğeri ona yabancı görünür. Akıl kendine dönünce kibre varır, kalp kendine dönünce hevâya.</p>
+    <p>Şimdi Kâbe’nin etrafında namaza duranları getirelim gözümüzün önüne. Halkanın bir ucundakiyle karşı ucundakinin yüzleri birbirine dönüktür. Uzaktan bakan, iki zıt yöne duruyorlar der. Hâlbuki ikisi de aynı Beyt’e yönelmiştir. Onları karşı karşıya gösteren, aralarındaki kıbledir.</p>
+    <p>Akıl ile kalp de böyle durur. Biri halkanın bir yanından delille yönelir, öteki karşı yanından muhabbetle.</p>
+
+    <figure class="halka" id="halka">
+      <svg viewBox="-150 -150 300 300" role="img" aria-label="Yukarıdan bakışla Kâbe ve etrafında halka olmuş saflar. Karşılıklı duran iki kişi altın renginde; bütün halka aynı anda eğilir ve secdeye varır.">
+        <rect x="-25" y="-29" width="50" height="58" transform="rotate(-32)"/>
+        <g transform="rotate(0)"><line x1="86" x2="69"/></g><g transform="rotate(15)"><line x1="86" x2="69"/></g><g transform="rotate(30)"><line x1="86" x2="69"/></g><g transform="rotate(45)"><line x1="86" x2="69"/></g><g transform="rotate(60)"><line x1="86" x2="69"/></g><g transform="rotate(75)"><line x1="86" x2="69"/></g><g transform="rotate(90)"><line x1="86" x2="69"/></g><g transform="rotate(105)"><line x1="86" x2="69"/></g><g transform="rotate(120)"><line x1="86" x2="69"/></g><g transform="rotate(135)"><line x1="86" x2="69"/></g><g transform="rotate(150)"><line x1="86" x2="69"/></g><g transform="rotate(165)"><line x1="86" x2="69"/></g><g transform="rotate(180)"><line x1="86" x2="69"/></g><g transform="rotate(195)"><line x1="86" x2="69"/></g><g transform="rotate(210)"><line x1="86" x2="69"/></g><g transform="rotate(225)"><line x1="86" x2="69"/></g><g transform="rotate(240)"><line x1="86" x2="69"/></g><g transform="rotate(255)"><line x1="86" x2="69"/></g><g transform="rotate(270)"><line x1="86" x2="69"/></g><g transform="rotate(285)"><line x1="86" x2="69"/></g><g transform="rotate(300)"><line x1="86" x2="69"/></g><g transform="rotate(315)"><line x1="86" x2="69"/></g><g transform="rotate(330)"><line x1="86" x2="69"/></g><g transform="rotate(345)"><line x1="86" x2="69"/></g><g transform="rotate(0)"><line class="iki" x1="112" x2="95"/></g><g transform="rotate(11.25)"><line x1="112" x2="95"/></g><g transform="rotate(22.5)"><line x1="112" x2="95"/></g><g transform="rotate(33.75)"><line x1="112" x2="95"/></g><g transform="rotate(45)"><line x1="112" x2="95"/></g><g transform="rotate(56.25)"><line x1="112" x2="95"/></g><g transform="rotate(67.5)"><line x1="112" x2="95"/></g><g transform="rotate(78.75)"><line x1="112" x2="95"/></g><g transform="rotate(90)"><line x1="112" x2="95"/></g><g transform="rotate(101.25)"><line x1="112" x2="95"/></g><g transform="rotate(112.5)"><line x1="112" x2="95"/></g><g transform="rotate(123.75)"><line x1="112" x2="95"/></g><g transform="rotate(135)"><line x1="112" x2="95"/></g><g transform="rotate(146.25)"><line x1="112" x2="95"/></g><g transform="rotate(157.5)"><line x1="112" x2="95"/></g><g transform="rotate(168.75)"><line x1="112" x2="95"/></g><g transform="rotate(180)"><line class="iki" x1="112" x2="95"/></g><g transform="rotate(191.25)"><line x1="112" x2="95"/></g><g transform="rotate(202.5)"><line x1="112" x2="95"/></g><g transform="rotate(213.75)"><line x1="112" x2="95"/></g><g transform="rotate(225)"><line x1="112" x2="95"/></g><g transform="rotate(236.25)"><line x1="112" x2="95"/></g><g transform="rotate(247.5)"><line x1="112" x2="95"/></g><g transform="rotate(258.75)"><line x1="112" x2="95"/></g><g transform="rotate(270)"><line x1="112" x2="95"/></g><g transform="rotate(281.25)"><line x1="112" x2="95"/></g><g transform="rotate(292.5)"><line x1="112" x2="95"/></g><g transform="rotate(303.75)"><line x1="112" x2="95"/></g><g transform="rotate(315)"><line x1="112" x2="95"/></g><g transform="rotate(326.25)"><line x1="112" x2="95"/></g><g transform="rotate(337.5)"><line x1="112" x2="95"/></g><g transform="rotate(348.75)"><line x1="112" x2="95"/></g><g transform="rotate(0)"><line x1="138" x2="121"/></g><g transform="rotate(9)"><line x1="138" x2="121"/></g><g transform="rotate(18)"><line x1="138" x2="121"/></g><g transform="rotate(27)"><line x1="138" x2="121"/></g><g transform="rotate(36)"><line x1="138" x2="121"/></g><g transform="rotate(45)"><line x1="138" x2="121"/></g><g transform="rotate(54)"><line x1="138" x2="121"/></g><g transform="rotate(63)"><line x1="138" x2="121"/></g><g transform="rotate(72)"><line x1="138" x2="121"/></g><g transform="rotate(81)"><line x1="138" x2="121"/></g><g transform="rotate(90)"><line x1="138" x2="121"/></g><g transform="rotate(99)"><line x1="138" x2="121"/></g><g transform="rotate(108)"><line x1="138" x2="121"/></g><g transform="rotate(117)"><line x1="138" x2="121"/></g><g transform="rotate(126)"><line x1="138" x2="121"/></g><g transform="rotate(135)"><line x1="138" x2="121"/></g><g transform="rotate(144)"><line x1="138" x2="121"/></g><g transform="rotate(153)"><line x1="138" x2="121"/></g><g transform="rotate(162)"><line x1="138" x2="121"/></g><g transform="rotate(171)"><line x1="138" x2="121"/></g><g transform="rotate(180)"><line x1="138" x2="121"/></g><g transform="rotate(189)"><line x1="138" x2="121"/></g><g transform="rotate(198)"><line x1="138" x2="121"/></g><g transform="rotate(207)"><line x1="138" x2="121"/></g><g transform="rotate(216)"><line x1="138" x2="121"/></g><g transform="rotate(225)"><line x1="138" x2="121"/></g><g transform="rotate(234)"><line x1="138" x2="121"/></g><g transform="rotate(243)"><line x1="138" x2="121"/></g><g transform="rotate(252)"><line x1="138" x2="121"/></g><g transform="rotate(261)"><line x1="138" x2="121"/></g><g transform="rotate(270)"><line x1="138" x2="121"/></g><g transform="rotate(279)"><line x1="138" x2="121"/></g><g transform="rotate(288)"><line x1="138" x2="121"/></g><g transform="rotate(297)"><line x1="138" x2="121"/></g><g transform="rotate(306)"><line x1="138" x2="121"/></g><g transform="rotate(315)"><line x1="138" x2="121"/></g><g transform="rotate(324)"><line x1="138" x2="121"/></g><g transform="rotate(333)"><line x1="138" x2="121"/></g><g transform="rotate(342)"><line x1="138" x2="121"/></g><g transform="rotate(351)"><line x1="138" x2="121"/></g>
+      </svg>
+    </figure>
+
+    <p>Bir tekbir işitilir, ikisi birden eğilir. Birlikte doğrulurlar. Sonra bir tekbir daha… İkisi birden secdeye varır. Kimse ötekinin safına geçmemiştir. Aradaki mesafe hâlâ aynıdır, cemaat ise tamdır. Akıl akletmekten, kalp sevmekten vazgeçmeden, her biri kendisine emanet edilen yerden aynı emre icabet eder.</p>
+    <p>O halkada hiç kimse Beyt’in bütün cephelerini aynı anda göremez. İnsan, Beyt’e dönmüşken bile kendi gördüğü cepheyi Beyt’in tamamı zannedebilir.</p>
+    <p>İbn Arabî’nin uyarısı burada işitilir. <em>Fusûsu’l-Hikem</em>’in Şuayb fassında, Kâf sûresinin “kalbi olan için” (Kâf, 37) ifadesinde durur ve “aklı olan için” denmediğine dikkat çeker. Akıl bir kayıttır, der; hakikat ise tek bir vasıfla sınırlanmayı kabul etmez. Ârifin kalbi, tecellîlerin çeşitliliğiyle hâlden hâle döner.</p>
+    <p>Buradan kendi sualimize dönelim. Aklın işi bağlamaksa, acaba neyi neye bağlayacağını şaşırmış olabilir mi? Hakk’ı kendi anlayışına bağlamaya çalışacağı yerde, kendi anlayışını Hakk’a bağlasa… Aynı ip, aynı düğüm. Yalnızca kıblesi değişir.</p>
+    <p>Hz. İbrâhîm’in sualinde o iki evi birbirinden ayırmak güçleşir. “Rabbim, ölüleri nasıl dirilttiğini bana göster” der. “İnanmadın mı?” diye sorulur. “İnandım,” der, “fakat kalbim mutmain olsun diye” (Bakara, 260).</p>
+    <p>Kalbin itmi’nân arayışı, bir sual suretinde dile gelmiştir. İman suali susturmamış, sual de imanı terk etmemiştir. Rabbi ona dört kuşla cevap verir. İnsanın iman ettiği Rabbine sual sorabilmesi de imanının bir meyvesi olamaz mı?</p>
+    <p><em>İtmi’nân</em>, durulup yerleşmektir. Arapçada alçakta kalan düz araziye de mutmain denir. Bu mânayı okuyunca insanın gönlüne yağmur düşüyor. Aynı rahmet dağın zirvesine de yağar, vadinin sinesine de. Fakat su, kendisine yer açan yerde birikir. Acaba kalbin itmi’nânında da böyle bir mahviyet mi vardır?</p>
+    <div class="sual"><p>“Bilin ki kalpler ancak Allah’ın zikriyle mutmain olur.” <cite>(Ra’d, 28)</cite></p></div>
+    <p>Zikir, ikisinin birden kıblesini hatırlamasıdır. Akıl kimi düşündüğünü, kalp kimi sevdiğini hatırlar. Hatırlanan Bir olunca, hatırlayan da birlenir.</p>
+  </section>
+
+  <section>
+    <h2>Hâl <span class="ar" lang="ar">حال</span></h2>
+    <p>Tirmizî’nin naklettiği bir rivayette, bir adam Efendimiz’e (s.a.v.) devesini bağlayarak mı, salıvererek mi tevekkül edeceğini sorar. Cevap kısadır: “Onu bağla ve tevekkül et.” Buradaki “bağla” emri, akıl ile aynı köktendir. Aradaki “ve” ise ikisini aynı âna çağırır: el bağlarken gönül tevekkül edebilir.</p>
+    <p>Bağlayan el, bağlayabilmek için de O’na muhtaçtır. Her rekâtta söylediğimiz budur: <em>İyyâke na’büdü ve iyyâke nestaîn.</em> Yalnız Sana kulluk ederiz; huzurunda elimizi bağlarız. Yalnız Senden yardım dileriz; el bağlamayı da yine Senden dileriz. Akletmeyi de, sevmeyi de.</p>
+    <p>Sonra bir istek gelir: <em>Bizi doğru yola ilet.</em> Onu da biz bulmadık; ne isteyeceğimiz bize öğretildi.</p>
+    <p>Belki de aklın en güzel secdesi, neyi soracağını dahi Rabbinden dilemesidir. Kalbin secdesi de, kendisiyle sevdiği muhabbetin dahi kendisine emanet olduğunu bilmesi.</p>
+    <p>Gün içinde bir karar önümüze gelir. Akıl hesabını yapar, kalp daralır yahut genişler. Alışkanlığımız, birini susturup öbürüne uymaktır. Bir kere de ikisine birden aynı soruyu soralım: <em>Bu beni kime döndürüyor?</em></p>
+    <p>Hesap doğru, fakat bizi kendimize döndürüyorsa, akıl kıblesini şaşırmıştır. Duygu güçlü, fakat bizi kendimize döndürüyorsa, kalp kıblesini şaşırmıştır. İkisi de O’na yöneldiğinde bile yanılmaktan emin olamayız. Bu yüzden hükmümüzü yeniden tartar, istişare eder, yardım dileriz. Karar zor olsa da insanın altında sessiz bir zemin belirebilir.</p>
+    <p>Bu zemini namaz bize her gün öğretir. Hz. İbrâhîm’in kalbi için dilediği itmi’nân, Efendimiz’in (s.a.v.) namazı tarif ederken kullandığı kelimede de karşımıza çıkar: rükûa var ve orada mutmain oluncaya kadar kal. Sanki kalbimizin aradığı huzurun edebi önce bedenimize öğretilmektedir.</p>
+    <p class="egil"><span>Eğil.</span> <span>Yerleş.</span> <span>Acele etme.</span></p>
+    <p>Dil okuduğunu söyler, akıl söylediğini anlar, kalp anladığına eğilir. Üçü bir rekâtta buluştuysa, insan kendi içinde cemaat olmuştur.</p>
+    <p>Belki bu hâl hep sürmez. Kalp yine döner, akıl yine dağılır. Kıble yerinde durduğu için, her dönüş yeniden bir yöneliş olabilir.</p>
+    <p>Ve bir gün, içimizdeki o iki ev tek bir secdede buluştuğunda, Fecr sûresinin sonundaki hitabı işitmeyi ümit ederiz:</p>
+    <div class="sual"><p>“Ey mutmain nefs! Sen O’ndan râzı, O senden râzı olarak Rabbine dön. Kullarımın arasına gir. Cennetime gir.” <cite>(Fecr, 27–30)</cite></p></div>
+    <p>Kendi içinde cemaat olmayı dileyen bir kula ne güzel bir davet: <em>Kullarımın arasına gir.</em></p>
+  </section>
+
+  <section class="dua" aria-label="Dua">
+    <p>Yâ Mukallibe’l-kulûb, aklımızı kalbimize, kalbimizi Sana bağla. Bizi içimizde cem eyle, kullarının arasına kabul eyle.</p>
+    <p>Yâ Rabbi…</p>
+    <p>Dilimize razı olacağın suali,<br>Aklımıza razı olacağın tefekkürü,<br>Kalbimize razı olacağın muhabbeti lütfet.</p>
+    <p>Sormayı nasip ettiğinde sualimizi,<br>Bildirdiğinde ilmimizi,<br>Sevdirdiğinde sevgimizi kendimizden bilmekten<br>Sana sığınırız.</p>
+    <p>Bize öyle bir edep ihsan eyle ki<br>Cevabını henüz lütfetmediğin sualin başında da<br>Sana hamd edebilelim.</p>
+    <p>Ve bir gün bütün suallerimiz sükûta erdiğinde,<br>Sana muhtaç oluşumuzun huzuru bâki kalsın.</p>
+    <p class="ayet buyuk" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
+    <p class="son">İyyâke na‘büdü ve iyyâke nestaîn.</p>
+  </section>
+
+  <section class="kaynak">
+    <h2>Kaynaklar ve notlar</h2>
+    <ul>
+      <li>Âyetlerin Türkçe karşılıkları, üzerinde tefekkür edilen kelimelerin Arapça asıllarıyla irtibatını muhafaza etmek için yer yer lafza yakın verilmiştir.</li>
+      <li>“Ey kalpleri çeviren…” duası: Tirmizî, Kader, 7 (no. 2140).</li>
+      <li>“Onu bağla ve tevekkül et”: Tirmizî, no. 2517. Tirmizî bu tariki garîb olarak nitelendirir; sıhhati hakkında farklı değerlendirmeler vardır.</li>
+      <li>Rükûda itmi’nân: Buhârî, Ezân, no. 757.</li>
+      <li>“Kalbi olan için” bahsi: İbn Arabî, <em>Fusûsu’l-Hikem</em>, Şuayb fassı.</li>
+      <li>Kuyu ile saray, Kâbe halkası, yağmur, el bağlamak ve Fecr’in cemaati üzerine söylenenler tefekkürdür; tefsir iddiası taşımaz.</li>
+    </ul>
+  </section>
+
+  <p class="kardes">Kardeş yazı: <a href="../baglayan-donen-bulan/">Bağlayan, Dönen, Bulan</a></p>
+</main>
+
+<footer>
+  <a href="https://deeploveuniverse.github.io/">deeploveuniverse.github.io</a>
+</footer>
+
+<script>
+  (function () {
+    var kok = document.documentElement;
+    var dugme = document.getElementById("tema");
+    var yazi = document.getElementById("tema-yazi");
+    var sistem = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function gecerli() {
+      var t = kok.getAttribute("data-theme");
+      if (t === "light" || t === "dark") return t;
+      return sistem.matches ? "dark" : "light";
+    }
+    function guncelle() {
+      var gece = gecerli() === "dark";
+      yazi.textContent = gece ? "Gece" : "Gündüz";
+      dugme.setAttribute("aria-pressed", gece ? "true" : "false");
+    }
+    dugme.addEventListener("click", function () {
+      var yeni = gecerli() === "dark" ? "light" : "dark";
+      kok.setAttribute("data-theme", yeni);
+      try { localStorage.setItem("deeplove-tema", yeni); } catch (e) {}
+      guncelle();
+    });
+    if (sistem.addEventListener) sistem.addEventListener("change", guncelle);
+    guncelle();
+  })();
+</script>
+<script>
+  (function () {
+    var h = document.getElementById("halka");
+    if (!h || !("IntersectionObserver" in window)) return;
+    var g = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { h.classList.add("basla"); g.disconnect(); }
+    }, { threshold: .6 });
+    g.observe(h);
+  })();
+</script>
+</body>
+</html>
